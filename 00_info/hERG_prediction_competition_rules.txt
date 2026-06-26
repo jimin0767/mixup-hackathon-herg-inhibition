@@ -1,0 +1,134 @@
+Track 2: 2026 3rd MixUp hERG Inhibition Rate Prediction AI Competition
+Algorithm | Mixup | Inhibition Rate Prediction | Drug Discovery
+
+---
+
+Overview
+
+Background
+Evaluating the early safety of candidate substances during the drug discovery process is critical. In particular, the hERG channel is a major ion channel responsible for regulating heartbeats. If a drug inhibits the hERG channel, it can lead to cardiotoxicity and increase the risk of arrhythmia. 
+
+Therefore, predicting a candidate compound's potential for hERG inhibition during the initial stages of drug discovery is an essential challenge for assessing drug safety and screening candidate molecules.
+
+In this competition, participants will develop a regression model to predict the hERG inhibition at 1µM for each compound using molecular structure-based feature data. You are free to utilize RDKit-based descriptors, molecular fingerprints, and ChemBERTa-based SMILES embedding features to model the relationship between molecular structures and hERG inhibition rates to maximize predictive performance.
+
+Topic
+Development of an AI regression model to predict molecular structure-based hERG inhibition at 1µM.
+
+Explanation
+Participants must train a model using the provided training data and predict the hERG_inhibition values for the evaluation (test) data. To make the competition more accessible, the provided data has been pre-extracted into feature tables.
+
+Participants are free to use the following features:
+- RDKit descriptor feature: RDKit-based molecular properties and structural descriptors
+- RDKit molecular fingerprint feature: RDKit-based molecular fingerprints
+- ChemBERTa feature: SMILES embeddings based on seyonec/ChemBERTa-zinc-base-v1
+
+The final submission file should be named submission.csv. Model performance will be evaluated based on the Mean Absolute Error (MAE) between the actual hERG inhibition values and the predicted values.
+
+---
+
+Evaluation Metric
+
+The final evaluation metric for this competition is MAE (Mean Absolute Error). MAE represents the average of the absolute errors between the actual and predicted values. A lower MAE score indicates superior predictive performance.
+
+MAE = (1 / n) * Σ |y_i - ŷ_i|
+- y_i : Actual hERG inhibition value
+- ŷ_i : Model's predicted hERG inhibition value
+- n : Number of evaluation samples
+
+---
+
+Evaluation Method
+
+- Evaluation Target: submission.csv
+- Evaluation Metric: MAE
+- Public Score: Based on a sampled 30% of the total test data.
+- Private Score: Based on the remaining 70% of the total test data.
+
+---
+
+Leaderboard Operations
+
+- The top 3 participants from the final Private Leaderboard will proceed to the presentation round. Final rankings and awards will be determined solely based on the Private Leaderboard.
+- The content and feedback from the 2nd round presentations will not affect the final rankings.
+- Participants can submit their submission.csv file during the competition period to check their Public Score.
+- Final standings are calculated based 100% on the Private Score.
+- The Private Scores will be disclosed after the competition concludes.
+- Top-ranking participants will be selected for the final presentation team after undergoing a thorough verification process for code replication and rule compliance.
+- In the event of a tie, the participant who submitted the identical score earlier will be given priority.
+- To prevent overfitting to the Public Score, the total number of submissions is strictly limited.
+
+---
+
+Competition Rules
+
+1) Code Regulations
+- Python must be used for model development.
+- The use of AutoML-related libraries is strictly prohibited.
+- Model training and inference must be executable within a Google Colab GPU T4 environment.
+- The submitted predictions must be fully reproducible using the submitted code.
+- Award candidates must submit their source code and necessary model weights/files capable of reproducing the predictions after the competition ends.
+
+2) External Data Regulations
+- No additional hERG, ADMET, toxicity, or bioactivity data beyond what is provided by the organizers may be used.
+- Querying or matching external databases to infer the target values of the test data is strictly prohibited.
+- Excessive tuning/optimization specifically targeted at the Public Score is prohibited.
+- Any attempts at re-identification, reverse-engineering source data, or guessing undisclosed labels of the provided datasets are strictly prohibited.
+- The provided data cannot be used for commercial or illegal purposes outside the scope of this competition.
+
+3) Pre-trained Model Regulations
+External pre-trained models may be used, provided they satisfy the following conditions:
+1. The pre-trained model must be a publicly accessible, open-source model.
+2. The exact model name, version, and source must be explicitly stated in the code.
+- Allowed Example: seyonec/ChemBERTa-zinc-base-v1
+
+---
+
+Code & PPT Submission Rules
+
+After the competition concludes, participants eligible for the 2nd round evaluation must submit their code and PPT (converted to PDF) to the [Code Sharing Board] within the designated deadline.
+
+[Regarding Submitted Code]
+- Data input/output paths in the code must be written as relative paths.
+- Code and comment encoding: UTF-8
+- All code must execute without errors (including library loading blocks).
+- The development environment (OS) and library versions must be specified.
+- The submitted code must be capable of fully restoring the Private Score.
+
+[Regarding Solution Materials]
+- Free format, written and submitted as a PDF.
+
+---
+
+Notes
+
+- Total Submission Limit: 50 times (from the start to the end of the competition)
+- Allowed Language: Python
+
+---
+
+Dataset Info
+
+train [Folder]
+- train.csv : Contains SMILES and target values.
+    - id : Unique sample ID
+    - smiles : SMILES string representing the molecular structure
+    - hERG_inhibition : Measured hERG percent inhibition value at a 1µM concentration
+- train_rdkit_descriptor.csv : train.csv + RDKit-based molecular property descriptor features
+- train_rdkit_fingerprint.csv : train.csv + RDKit-based molecular fingerprint features
+- train_chemberta_feature.csv : train.csv + seyonec/ChemBERTa-zinc-base-v1-based SMILES embedding features
+- train_all_feature.csv : train.csv + All 3 types of features combined
+
+test [Folder]
+- test.csv : Contains sample IDs and SMILES strings.
+    - id : Unique sample ID
+    - smiles : SMILES string representing the molecular structure
+- test_rdkit_descriptor.csv : test.csv + RDKit-based molecular property descriptor features
+- test_rdkit_fingerprint.csv : test.csv + RDKit-based molecular fingerprint features
+- test_chemberta_feature.csv : test.csv + RDKit-based molecular fingerprint features (Note: Documented as written in the original text)
+- test_all_feature.csv : test.csv + All 3 types of features combined
+
+sample_submission.csv [Template]
+- An example file demonstrating the submission format.
+    - id : Unique sample ID matching test.csv
+    - hERG_inhibition : The predicted hERG percent inhibition value at a 1µM concentration
